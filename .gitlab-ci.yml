@@ -17,5 +17,5 @@ build:
 
   stage: build
   script:
-    - docker build --build-arg IMAGE_REVISION="${CI_COMMIT_SHORT_SHA}" --build-arg IMAGE_CREATED="${CI_COMMIT_TIMESTAMP}" --pull --tag $CI_REGISTRY_IMAGE -tag $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME .
+    - docker build --build-arg IMAGE_REVISION="${CI_COMMIT_SHORT_SHA}" --build-arg IMAGE_CREATED="${CI_COMMIT_TIMESTAMP}" --pull --tag $CI_REGISTRY_IMAGE --tag $CI_REGISTRY_IMAGE:$CI_COMMIT_REF_NAME .
     - docker push $CI_REGISTRY_IMAGE
